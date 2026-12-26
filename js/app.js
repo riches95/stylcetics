@@ -202,6 +202,7 @@
   // 3. 3D SCROLL WALKTHROUGH CANVAS ENGINE (120 Frames, Progressive Load)
   // ==========================================================================
   const FRAME_COUNT = 120;
+  const KEYFRAME_INDICES = [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 119];
   const cinemaTrack = $("#home");
   const cinemaStage3d = $("#cinemaStage3d");
   const cinemaCanvas = $("#cinemaCanvas");
@@ -280,14 +281,7 @@
   }
 
   function preloadFrames() {
-    // Two-pass load: load coarse keyframes first so scrolling is instant, then fill in-between frames
-    const coarse = [];
-    const rest = [];
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      if (i % 6 === 0 || i === FRAME_COUNT - 1) coarse.push(i);
-      else rest.push(i);
-    }
-
+    // Load the 21 golden-hour keyframes for fast, zero-404 scroll scrubbing
     function loadSingle(idx) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -297,7 +291,7 @@
           frames[idx] = img;
           loadedCount++;
           if (loaderBarFill) {
-            loaderBarFill.style.width = `${Math.round((loadedCount / FRAME_COUNT) * 100)}%`;
+            loaderBarFill.style.width = `${Math.round((loadedCount / KEYFRAME_INDICES.length) * 100)}%`;
           }
           if (idx === 0 && cinemaPoster) {
             sizeCanvas();
@@ -305,7 +299,7 @@
             lastDrawnIdx = 0;
             cinemaPoster.classList.add("is-hidden");
           }
-          if (loadedCount >= Math.min(20, coarse.length) && cinemaLoader) {
+          if (loadedCount >= 6 && cinemaLoader) {
             cinemaLoader.classList.add("is-ready");
           }
           resolve();
@@ -314,15 +308,9 @@
       });
     }
 
-    // Load frame 0 immediately, then coarse batch, then rest in small concurrent waves
     loadSingle(0).then(async () => {
-      await Promise.all(coarse.slice(1).map(loadSingle));
+      await Promise.all(KEYFRAME_INDICES.slice(1).map(loadSingle));
       if (cinemaLoader) cinemaLoader.classList.add("is-ready");
-
-      const batchSize = 8;
-      for (let i = 0; i < rest.length; i += batchSize) {
-        await Promise.all(rest.slice(i, i + batchSize).map(loadSingle));
-      }
     });
   }
 
