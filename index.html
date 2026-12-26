@@ -34,6 +34,31 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/restyle.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("js-reveal");
+        window.__stylceticsRevealFailsafe = window.setTimeout(function () {
+          root.classList.remove("js-reveal");
+        }, 10000);
+      }
+    })();
+  </script>
+  <noscript>
+    <style>
+      .reveal, .reveal-rise, .reveal-mask, .reveal-stagger > *,
+      .section-stage .reveal, .section-stage .reveal-rise, .section-stage .reveal-mask {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        transition: none !important;
+      }
+      .reveal-mask img, .reveal-mask picture { transform: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -207,29 +232,29 @@
       </div>
     </div>
 
-    <section class="section section--light featured-work" id="featured">
+    <section class="section section--light featured-work section-stage" id="featured">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow">Recent rooms</div>
-            <h2 class="display-title">Color, millwork, and rooms that feel <em>lived in</em>.</h2>
+            <div class="eyebrow reveal-rise">Recent rooms</div>
+            <h2 class="display-title reveal-rise">Color, millwork, and rooms that feel <em>lived in</em>.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             Real project photography from Stylcetics rooms: teal geometry, navy millwork, mustard cabinetry, and layered guest spaces.
           </p>
         </div>
-        <div class="featured-grid" id="featuredGrid"></div>
+        <div class="featured-grid reveal-stagger" id="featuredGrid"></div>
       </div>
     </section>
 
-    <section class="section restyle-section" id="restyle">
+    <section class="section restyle-section section-stage" id="restyle">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow">AI Room Restyle</div>
-            <h2 class="display-title">See your room, <em>Stylcetics-styled</em>.</h2>
+            <div class="eyebrow reveal-rise">AI Room Restyle</div>
+            <h2 class="display-title reveal-rise">See your room, <em>Stylcetics-styled</em>.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             Upload a photo of your space, choose a room type and a style direction, and preview how Stylcetics would restyle the decor while keeping your architecture, windows, and layout intact.
           </p>
         </div>
@@ -238,7 +263,7 @@
           <p class="restyle-privacy">The AI Room Restyle preview needs JavaScript. You can still book a consultation.</p>
         </noscript>
 
-        <div class="restyle-coming restyle-card reveal" id="restyleComingSoon" hidden>
+        <div class="restyle-coming restyle-card reveal-rise" id="restyleComingSoon" hidden>
           <div class="eyebrow eyebrow--light">Coming soon</div>
           <h3>The restyle studio is being prepared.</h3>
           <p>This preview will open as soon as the studio’s image service is connected. In the meantime, book a consultation and walk the room together.</p>
@@ -246,14 +271,14 @@
         </div>
 
         <div class="restyle-layout" id="restyleStudio" hidden>
-          <div class="restyle-intro reveal">
+          <div class="restyle-intro reveal-rise">
             <p class="restyle-privacy">
               Photos are used only to generate this preview. Stylcetics does not store the image on this website. The photo is sent to Google’s Gemini image service to create the restyle, then discarded by this site.
             </p>
             <p class="restyle-limit">Each visitor can generate up to 3 previews per day.</p>
           </div>
 
-          <div class="restyle-card reveal">
+          <div class="restyle-card reveal-rise">
             <form id="restyleForm" novalidate>
               <div class="restyle-dropzone" id="restyleDropzone">
                 <p id="restyleDropCopy">Drop a room photo here, or choose one from your camera roll. On a phone, you can take a new photo.</p>
@@ -376,36 +401,36 @@
       </div>
     </section>
 
-    <section class="section section--pine" id="services">
+    <section class="section section--pine section-stage" id="services">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow eyebrow--light">Dallas, Texas Consultations</div>
-            <h2 class="display-title">Clear pricing for the way you want to <em>begin</em>.</h2>
+            <div class="eyebrow eyebrow--light reveal-rise">Dallas, Texas Consultations</div>
+            <h2 class="display-title reveal-rise">Clear pricing for the way you want to <em>begin</em>.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             Stylcetics offers personalized interior styling and design consultations tailored to your space and vision. Whether you&rsquo;re refreshing a room or seeking design direction, each session is designed to provide clarity and confidence.
           </p>
         </div>
 
-        <div class="consult-grid" id="consultGrid"></div>
-        <div class="addon-grid reveal" id="addonGrid"></div>
+        <div class="consult-grid reveal-stagger" id="consultGrid"></div>
+        <div class="addon-grid reveal-stagger" id="addonGrid"></div>
       </div>
     </section>
 
-    <section class="section section--bone" id="portfolio">
+    <section class="section section--bone section-stage" id="portfolio">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow">Portfolio</div>
-            <h2 class="display-title">Real spaces, styled with <em>warmth</em> and purpose.</h2>
+            <div class="eyebrow reveal-rise">Portfolio</div>
+            <h2 class="display-title reveal-rise">Real spaces, styled with <em>warmth</em> and purpose.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             This portfolio showcases real spaces designed and styled by Stylcetics. Each project highlights a balance of modern design, functionality, and warmth—with a focus on layering textures, color, and intentional details.
           </p>
         </div>
 
-        <div class="filter-bar reveal" id="portfolioFilters" role="group" aria-label="Filter portfolio rooms">
+        <div class="filter-bar reveal-rise" id="portfolioFilters" role="group" aria-label="Filter portfolio rooms">
           <button class="filter-pill is-active" type="button" data-filter="All" aria-pressed="true">All Spaces</button>
           <button class="filter-pill" type="button" data-filter="Living Spaces" aria-pressed="false">Living Spaces</button>
           <button class="filter-pill" type="button" data-filter="Bedroom Retreats" aria-pressed="false">Bedroom Retreats</button>
@@ -413,23 +438,23 @@
           <button class="filter-pill" type="button" data-filter="Styling Details" aria-pressed="false">Styling Details</button>
         </div>
 
-        <div class="portfolio-grid" id="portfolioGrid"></div>
+        <div class="portfolio-grid reveal-stagger" id="portfolioGrid"></div>
       </div>
     </section>
 
-    <section class="section section--light" id="transformation">
+    <section class="section section--light section-stage" id="transformation">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow">Transformation</div>
-            <h2 class="display-title">Where thoughtful design meets <em>everyday</em> living.</h2>
+            <div class="eyebrow reveal-rise">Transformation</div>
+            <h2 class="display-title reveal-rise">Where thoughtful design meets <em>everyday</em> living.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             Experience the Stylcetics refreshed room. The focus is on functionality, warmth, and elevated design—with a focus on layering textures and color.
           </p>
         </div>
 
-        <div class="ba-slider reveal" id="beforeAfter" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="ba-slider reveal-mask" id="beforeAfter" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <img class="ba-image ba-after" src="assets/images/work/after-living-1280.jpg" srcset="assets/images/work/after-living-640.webp 640w, assets/images/work/after-living-1280.webp 1280w, assets/images/work/after-living-1920.webp 1920w" sizes="(max-width: 900px) 92vw, 1100px" alt="After: styled living room with media wall, layered seating, and warm wood finishes" width="1280" height="1920">
           <div class="ba-before-wrap" id="baBeforeWrap">
             <img class="ba-image ba-before" src="assets/images/work/before-empty-1280.jpg" srcset="assets/images/work/before-empty-640.webp 640w, assets/images/work/before-empty-1280.webp 1280w, assets/images/work/before-empty-1920.webp 1920w" sizes="(max-width: 900px) 92vw, 1100px" alt="Before: empty living room with white walls, wood floors, and three windows" width="1280" height="1920">
@@ -443,49 +468,49 @@
       </div>
     </section>
 
-    <section class="section section--pine" id="process">
+    <section class="section section--pine section-stage" id="process">
       <div class="container">
-        <div class="section-heading-row reveal">
+        <div class="section-heading-row">
           <div>
-            <div class="eyebrow eyebrow--light">Process</div>
-            <h2 class="display-title">A simple path from first call to a finished <em>room</em>.</h2>
+            <div class="eyebrow eyebrow--light reveal-rise">Process</div>
+            <h2 class="display-title reveal-rise">A simple path from first call to a finished <em>room</em>.</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead reveal-rise">
             Book a time, walk the space together, and leave with direction you can actually use.
           </p>
         </div>
-        <div class="process-row reveal" id="processRow"></div>
+        <div class="process-row reveal-stagger" id="processRow"></div>
       </div>
     </section>
 
-    <section class="section section--light" id="studio">
+    <section class="section section--light section-stage" id="studio">
       <div class="container">
         <div class="studio-grid">
-          <div class="studio-copy reveal">
-            <div class="eyebrow">The Studio</div>
-            <h2 class="display-title">Chic, layered, and <em>lived-in</em>.</h2>
-            <p>
+          <div class="studio-copy">
+            <div class="eyebrow reveal-rise">The Studio</div>
+            <h2 class="display-title reveal-rise">Chic, layered, and <em>lived-in</em>.</h2>
+            <p class="reveal-rise">
               Stylcetics was born from a lifelong love of style and an appreciation for beautiful, intentional spaces. The name itself is a fusion of style and aesthetics—a reflection of the belief that great design is more than how a space looks; it&rsquo;s how it feels, functions, and tells your story.
             </p>
-            <p>
+            <p class="reveal-rise">
               What started as a personal journey designing a first home quickly grew into something more. Sharing decorating projects and transformations on social media revealed a calling to create environments that inspire, comfort, and elevate everyday living.
             </p>
-            <p>
+            <p class="reveal-rise">
               At Stylcetics, every space is approached as a canvas. Through thoughtful layering of textures, colors, patterns, and furnishings, the studio creates interiors that feel curated yet approachable, stylish yet lived-in.
             </p>
 
-            <div class="studio-pillars">
-              <div>
+            <div class="studio-pillars reveal-stagger">
+              <div class="reveal-rise">
                 <div class="pillar-num">01</div>
                 <div class="pillar-title">Intention</div>
                 <p class="pillar-text">Beautiful design should feel inspiring, not overwhelming.</p>
               </div>
-              <div>
+              <div class="reveal-rise">
                 <div class="pillar-num">02</div>
                 <div class="pillar-title">Texture</div>
                 <p class="pillar-text">Layered materials, color, and pattern give everyday rooms warmth.</p>
               </div>
-              <div>
+              <div class="reveal-rise">
                 <div class="pillar-num">03</div>
                 <div class="pillar-title">Attainable</div>
                 <p class="pillar-text">Elevated design should feel personal, stylish, and within reach.</p>
@@ -493,7 +518,7 @@
             </div>
           </div>
 
-          <aside class="founder-card reveal">
+          <aside class="founder-card reveal-mask">
             <picture>
               <source type="image/webp" srcset="assets/images/brand/founder-400.webp 400w, assets/images/brand/founder-800.webp 800w" sizes="(max-width: 900px) 80vw, 380px">
               <img src="assets/images/brand/founder-800.jpg" alt="Founder of Stylcetics" width="800" height="800">
@@ -506,74 +531,74 @@
           </aside>
         </div>
 
-        <div class="vision-band reveal">
+        <div class="vision-band reveal-rise">
           <div class="eyebrow">Our Vision</div>
           <p>To create homes that feel deeply personal, effortlessly stylish, and uniquely reflective of the people who live in them. Whether refreshing a single room or transforming an entire home, the goal is simple: to help you fall in love with where you live.</p>
         </div>
 
-        <div class="palette-strip reveal">
+        <div class="palette-strip">
           <div class="palette-header">
-            <h3>Color from recent rooms</h3>
-            <span class="eyebrow" style="margin-bottom:0;">Drawn from the project photography</span>
+            <h3 class="reveal-rise">Color from recent rooms</h3>
+            <span class="eyebrow reveal-rise" style="margin-bottom:0;">Drawn from the project photography</span>
           </div>
-          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="palette-grid reveal-stagger" id="paletteGrid"></div>
         </div>
       </div>
     </section>
 
-    <section class="section section--bone" id="shop">
-      <div class="container shop-soon reveal">
-        <div class="eyebrow">The Shop</div>
-        <h2 class="display-title">Expanding the <em>collection</em>.</h2>
-        <p class="section-lead">
+    <section class="section section--bone section-stage" id="shop">
+      <div class="container shop-soon">
+        <div class="eyebrow reveal-rise">The Shop</div>
+        <h2 class="display-title reveal-rise">Expanding the <em>collection</em>.</h2>
+        <p class="section-lead reveal-rise">
           The Stylcetics shop is a curated collection of decor pieces, styling essentials, and digital resources personally selected and styled by the studio. New decor accents and styling tools are arriving soon.
         </p>
-        <a class="btn btn--forest" href="#contact">Ask about the shop</a>
+        <a class="btn btn--forest reveal-rise" href="#contact">Ask about the shop</a>
       </div>
     </section>
 
-    <section class="book-band" id="book">
-      <div class="container book-band-inner reveal">
+    <section class="book-band section-stage" id="book">
+      <div class="container book-band-inner">
         <div>
-          <div class="eyebrow eyebrow--light">Ready when you are</div>
-          <h2 class="display-title">Reserve a time that works for <em>you</em>.</h2>
-          <p>Browse the service tiers, then book a consultation on Calendly. Each session is designed to give you clarity, confidence, and a clear path forward.</p>
+          <div class="eyebrow eyebrow--light reveal-rise">Ready when you are</div>
+          <h2 class="display-title reveal-rise">Reserve a time that works for <em>you</em>.</h2>
+          <p class="reveal-rise">Browse the service tiers, then book a consultation on Calendly. Each session is designed to give you clarity, confidence, and a clear path forward.</p>
         </div>
-        <a class="btn btn--brass" href="https://calendly.com/stylcetics" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
+        <a class="btn btn--brass reveal-rise" href="https://calendly.com/stylcetics" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
       </div>
     </section>
 
-    <section class="section section--light" id="contact">
+    <section class="section section--light section-stage" id="contact">
       <div class="container">
         <div class="contact-grid">
-          <div class="reveal">
-            <div class="eyebrow">Contact</div>
-            <h2 class="display-title">Let&rsquo;s create something <em>beautiful</em>.</h2>
-            <p class="section-lead" style="margin-top:1.4rem;">
+          <div>
+            <div class="eyebrow reveal-rise">Contact</div>
+            <h2 class="display-title reveal-rise">Let&rsquo;s create something <em>beautiful</em>.</h2>
+            <p class="section-lead reveal-rise" style="margin-top:1.4rem;">
               Whether you&rsquo;re looking for a full room transformation or just some expert direction, Stylcetics is here to help you design a home that feels authentically yours.
             </p>
 
-            <div class="contact-info-list">
-              <div class="contact-item">
+            <div class="contact-info-list reveal-stagger">
+              <div class="contact-item reveal-rise">
                 <strong>Location</strong>
                 <span>Dallas, Texas</span>
               </div>
-              <div class="contact-item">
+              <div class="contact-item reveal-rise">
                 <strong>Email</strong>
                 <a href="mailto:hello@stylcetics.com">hello@stylcetics.com</a>
               </div>
-              <div class="contact-item">
+              <div class="contact-item reveal-rise">
                 <strong>Studio</strong>
                 <a href="mailto:info@stylcetics.com">info@stylcetics.com</a>
               </div>
-              <div class="contact-item">
+              <div class="contact-item reveal-rise">
                 <strong>Response Time</strong>
                 <span>Within 1–2 business days</span>
               </div>
             </div>
           </div>
 
-          <div class="form-card reveal">
+          <div class="form-card reveal-rise">
             <form id="contactForm" novalidate>
               <div class="form-row">
                 <div class="field">
@@ -625,10 +650,10 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer section-stage">
     <div class="container">
-      <div class="footer-grid">
-        <div>
+      <div class="footer-grid reveal-stagger">
+        <div class="reveal-rise">
           <div class="footer-logo-lockup">
             <img src="assets/images/logo-full.png" alt="Stylcetics — interiors. styling. curation" width="220" height="80" loading="lazy">
           </div>
@@ -637,7 +662,7 @@
           </p>
         </div>
 
-        <div class="footer-col">
+        <div class="footer-col reveal-rise">
           <h2>Navigate</h2>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
@@ -650,7 +675,7 @@
           </ul>
         </div>
 
-        <div class="footer-col">
+        <div class="footer-col reveal-rise">
           <h2>Services</h2>
           <ul class="footer-links">
             <li><a href="#services">Virtual Design Consultation</a></li>
@@ -660,7 +685,7 @@
           </ul>
         </div>
 
-        <div class="footer-col">
+        <div class="footer-col reveal-rise">
           <h2>Contact &amp; Inquiries</h2>
           <p class="footer-blurb">Stylcetics looks forward to connecting and helping you transform your space.</p>
           <p class="footer-blurb"><a href="mailto:info@stylcetics.com">info@stylcetics.com</a></p>
@@ -668,7 +693,7 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-bottom reveal-rise">
         <span>&copy; 2026 Stylcetics. Dallas Interior Styling. All rights reserved.</span>
         <div class="social-row">
           <a href="https://www.instagram.com/_stylcetics/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -711,6 +736,7 @@
   <script src="js/config.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/reveal.js" defer></script>
   <script src="js/restyle.js" defer></script>
 </body>
 </html>
