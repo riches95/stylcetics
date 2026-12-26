@@ -193,6 +193,7 @@
   const autoGlideBtn = $("#autoGlideBtn");
   const autoGlideIcon = $("#autoGlideIcon");
   const autoGlideText = $("#autoGlideText");
+  const mobileHeroMq = window.matchMedia("(max-width: 640px)");
 
   const ctx = cinemaCanvas ? cinemaCanvas.getContext("2d", { alpha: false }) : null;
   const frames = new Array(FRAME_COUNT).fill(null);
@@ -206,9 +207,53 @@
   let smoothTiltY = 0;
   let isAutoGliding = false;
   let glideDir = 1;
+  let framesRequested = false;
+  let tickRunning = false;
+
+  function isMobileHero() {
+    return mobileHeroMq.matches;
+  }
+
+  function walkthroughEnabled() {
+    return !prefersReducedMotion && !isMobileHero();
+  }
+
+  function syncHeroPosterCopy() {
+    if (!cinemaPoster) return;
+    if (isMobileHero()) {
+      cinemaPoster.alt = "Bedroom with a charcoal paneled accent wall, brass sconces, and white bedding";
+      cinemaPoster.width = 1920;
+      cinemaPoster.height = 1280;
+    } else {
+      cinemaPoster.alt = "Golden-hour open-concept dining and living room from a Stylcetics walkthrough";
+      cinemaPoster.width = 1280;
+      cinemaPoster.height = 720;
+    }
+  }
+
+  function applyMobileHeroState() {
+    document.documentElement.classList.toggle("is-mobile-hero", isMobileHero());
+    syncHeroPosterCopy();
+    if (cinemaTrack) {
+      cinemaTrack.setAttribute(
+        "aria-label",
+        isMobileHero() ? "Stylcetics studio introduction" : "Stylcetics spatial walkthrough"
+      );
+    }
+    if (!isMobileHero()) return;
+    stopAutoGlide();
+    if (cinemaPoster) cinemaPoster.classList.remove("is-hidden");
+    if (cinemaLoader) cinemaLoader.classList.add("is-ready");
+    if (heroPanel) {
+      heroPanel.style.opacity = "1";
+      heroPanel.style.transform = "none";
+      heroPanel.style.pointerEvents = "auto";
+    }
+    if (cinemaStage3d) cinemaStage3d.style.transform = "";
+  }
 
   function sizeCanvas() {
-    if (!cinemaCanvas || !ctx) return;
+    if (!cinemaCanvas || !ctx || isMobileHero()) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = cinemaCanvas.clientWidth || window.innerWidth;
     const h = cinemaCanvas.clientHeight || window.innerHeight;
@@ -231,7 +276,7 @@
   }
 
   function drawCoverFrame(img) {
-    if (!ctx || !cinemaCanvas || !img) return;
+    if (!ctx || !cinemaCanvas || !img || isMobileHero()) return;
     const cw = cinemaCanvas.width;
     const ch = cinemaCanvas.height;
     const iw = img.naturalWidth;
@@ -258,6 +303,8 @@
   }
 
   function preloadFrames() {
+    if (framesRequested || !walkthroughEnabled()) return;
+    framesRequested = true;
     function loadSingle(idx) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -269,7 +316,7 @@
           if (loaderBarFill) {
             loaderBarFill.style.width = `${Math.round((loadedCount / KEYFRAME_INDICES.length) * 100)}%`;
           }
-          if (idx === 0 && cinemaPoster) {
+          if (idx === 0 && cinemaPoster && walkthroughEnabled()) {
             sizeCanvas();
             drawCoverFrame(img);
             lastDrawnIdx = 0;
@@ -291,6 +338,14 @@
   }
 
   function updateCinemaOverlays(p) {
+    if (isMobileHero()) {
+      if (heroPanel) {
+        heroPanel.style.opacity = "1";
+        heroPanel.style.transform = "none";
+        heroPanel.style.pointerEvents = "auto";
+      }
+      return;
+    }
     if (heroPanel) {
       const heroAlpha = clamp(1 - (p - 0.04) / 0.16, 0, 1);
       const liftY = prefersReducedMotion ? 0 : p * -90;
@@ -429,9 +484,13 @@
     }
 
     if (cinemaTrack) {
-      const top = cinemaTrack.offsetTop;
-      const range = Math.max(1, cinemaTrack.offsetHeight - window.innerHeight);
-      targetProgress = clamp((sy - top) / range, 0, 1);
+      if (isMobileHero()) {
+        targetProgress = 0;
+      } else {
+        const top = cinemaTrack.offsetTop;
+        const range = Math.max(1, cinemaTrack.offsetHeight - window.innerHeight);
+        targetProgress = clamp((sy - top) / range, 0, 1);
+      }
     }
 
     let currentId = "home";
@@ -444,7 +503,9 @@
     });
 
     if (stickyBook) {
-      const pastHero = cinemaTrack ? sy > cinemaTrack.offsetHeight - window.innerHeight * 0.35 : sy > 400;
+      const pastHero = cinemaTrack
+        ? sy > cinemaTrack.offsetHeight - window.innerHeight * (isMobileHero() ? 0.18 : 0.35)
+        : sy > 400;
       const contact = $("#contact");
       const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
       const restyle = $("#restyle");
@@ -454,7 +515,23 @@
     }
   }
 
+  function startWalkthrough() {
+    if (!walkthroughEnabled()) return;
+    preloadFrames();
+    if (frames[0] && cinemaPoster) cinemaPoster.classList.add("is-hidden");
+    if (!tickRunning) {
+      tickRunning = true;
+      requestAnimationFrame(animationTick);
+    }
+  }
+
   function animationTick() {
+    if (!walkthroughEnabled()) {
+      tickRunning = false;
+      applyMobileHeroState();
+      return;
+    }
+
     if (isAutoGliding && cinemaTrack) {
       const maxScroll = cinemaTrack.offsetHeight - window.innerHeight;
       const step = maxScroll * 0.0014 * glideDir;
@@ -496,11 +573,21 @@
   }
 
   window.addEventListener("scroll", updateScrollTargets, { passive: true });
-  window.addEventListener("resize", () => {
+  function handleViewportChange() {
+    applyMobileHeroState();
     sizeCanvas();
     lastDrawnIdx = -1;
     updateScrollTargets();
-  });
+    startWalkthrough();
+    if (window.StylceticsReveal) window.StylceticsReveal.revealVisibleNow();
+  }
+
+  window.addEventListener("resize", handleViewportChange);
+  if (typeof mobileHeroMq.addEventListener === "function") {
+    mobileHeroMq.addEventListener("change", handleViewportChange);
+  } else if (typeof mobileHeroMq.addListener === "function") {
+    mobileHeroMq.addListener(handleViewportChange);
+  }
 
   function setupFilterBar(containerSel, onChange) {
     const bar = $(containerSel);
@@ -739,13 +826,13 @@
   if (window.StylceticsReveal) {
     window.StylceticsReveal.refresh(document);
   }
+  applyMobileHeroState();
   sizeCanvas();
   updateScrollTargets();
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isMobileHero()) {
     if (cinemaLoader) cinemaLoader.classList.add("is-ready");
     if (cinemaPoster) cinemaPoster.classList.remove("is-hidden");
   } else {
-    preloadFrames();
-    requestAnimationFrame(animationTick);
+    startWalkthrough();
   }
 })();

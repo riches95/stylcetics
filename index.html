@@ -28,7 +28,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/images/still-dining.jpg">
+  <link rel="preload" as="image" href="assets/images/still-dining.jpg" media="(min-width: 641px)">
+  <link rel="preload" as="image" href="assets/images/hero-mobile-bedroom-1920.webp" type="image/webp" media="(max-width: 640px)">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -109,7 +110,11 @@
     <section class="cinema-track" id="home" aria-label="Stylcetics spatial walkthrough">
       <div class="cinema-sticky">
         <div class="cinema-stage-3d" id="cinemaStage3d">
-          <img src="assets/images/still-dining.jpg" alt="Golden-hour open-concept dining and living room from a Stylcetics walkthrough" class="cinema-poster" id="cinemaPoster" width="1280" height="720">
+          <picture class="cinema-poster-wrap">
+            <source media="(max-width: 640px)" type="image/webp" srcset="assets/images/hero-mobile-bedroom-1280.webp 1280w, assets/images/hero-mobile-bedroom-1920.webp 1920w, assets/images/hero-mobile-bedroom-2560.webp 2560w" sizes="100vw">
+            <source media="(max-width: 640px)" srcset="assets/images/hero-mobile-bedroom.jpg">
+            <img src="assets/images/still-dining.jpg" alt="Golden-hour open-concept dining and living room from a Stylcetics walkthrough" class="cinema-poster" id="cinemaPoster" width="1280" height="720">
+          </picture>
           <canvas class="cinema-canvas" id="cinemaCanvas" width="1280" height="720" aria-hidden="true"></canvas>
         </div>
 

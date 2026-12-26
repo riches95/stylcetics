@@ -594,11 +594,15 @@ a {
   display: block;
 }
 
+.cinema-poster-wrap,
 .cinema-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.cinema-poster {
   object-fit: cover;
   opacity: 1;
   transition: opacity 0.65s ease;
@@ -2430,18 +2434,59 @@ a {
   }
 
   .cinema-track {
-    height: 340vh;
+    height: 100svh;
+  }
+
+  .cinema-sticky {
+    position: relative;
+    height: 100svh;
+  }
+
+  .cinema-stage-3d {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+    transition: none;
+  }
+
+  .cinema-canvas,
+  .cinema-loader,
+  .chapter-card,
+  .cinema-rail,
+  .cinema-hud {
+    display: none;
+  }
+
+  .cinema-poster,
+  .cinema-poster.is-hidden {
+    opacity: 1 !important;
+    object-fit: cover;
+    object-position: 40% 50%;
+    transition: none;
+  }
+
+  .cinema-vignette {
+    background:
+      linear-gradient(180deg, rgba(13, 20, 16, 0.78) 0%, rgba(13, 20, 16, 0.22) 24%, rgba(13, 20, 16, 0.18) 46%, rgba(13, 20, 16, 0.72) 72%, rgba(13, 20, 16, 0.94) 100%);
+  }
+
+  .cinema-glow {
+    background: radial-gradient(circle at 38% 34%, rgba(224, 197, 147, 0.16), transparent 54%);
   }
 
   .cinema-overlay {
     padding-inline: 1.15rem;
     align-items: flex-end;
-    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(1.7rem + env(safe-area-inset-bottom, 0px));
   }
 
   .hero-panel {
     margin-top: 0;
     width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
   }
 
   .hero-monogram-badge {
@@ -2464,6 +2509,7 @@ a {
   .hero-panel h1 {
     font-size: clamp(2.15rem, 9vw, 2.9rem);
     line-height: 1.03;
+    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.45);
   }
 
   .hero-sub {
@@ -2474,6 +2520,8 @@ a {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    color: rgba(243, 237, 228, 0.96);
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   }
 
   .hero-ctas {
