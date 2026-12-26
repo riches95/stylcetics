@@ -33,6 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/restyle.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,6 +50,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#restyle" class="nav-link">Restyle</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#portfolio" class="nav-link">Portfolio</a>
         <a href="#studio" class="nav-link">Studio</a>
@@ -69,6 +71,7 @@
 
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <a href="#home">Home</a>
+    <a href="#restyle">Restyle</a>
     <a href="#services">Services</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#studio">Studio</a>
@@ -103,6 +106,7 @@
             <div class="hero-ctas">
               <a href="https://calendly.com/stylcetics" class="btn btn--brass hero-cta-primary" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
               <a href="#portfolio" class="hero-text-link">See the work</a>
+              <a href="#restyle" class="hero-text-link">See your room restyled</a>
             </div>
           </div>
 
@@ -215,6 +219,160 @@
           </p>
         </div>
         <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section restyle-section" id="restyle">
+      <div class="container">
+        <div class="section-heading-row reveal">
+          <div>
+            <div class="eyebrow">AI Room Restyle</div>
+            <h2 class="display-title">See your room, <em>Stylcetics-styled</em>.</h2>
+          </div>
+          <p class="section-lead">
+            Upload a photo of your space, choose a room type and a style direction, and preview how Stylcetics would restyle the decor while keeping your architecture, windows, and layout intact.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="restyle-privacy">The AI Room Restyle preview needs JavaScript. You can still book a consultation.</p>
+        </noscript>
+
+        <div class="restyle-coming restyle-card reveal" id="restyleComingSoon" hidden>
+          <div class="eyebrow eyebrow--light">Coming soon</div>
+          <h3>The restyle studio is being prepared.</h3>
+          <p>This preview will open as soon as the studio’s image service is connected. In the meantime, book a consultation and walk the room together.</p>
+          <a class="btn btn--brass" href="https://calendly.com/stylcetics" target="_blank" rel="noopener noreferrer">Book a Consultation</a>
+        </div>
+
+        <div class="restyle-layout" id="restyleStudio" hidden>
+          <div class="restyle-intro reveal">
+            <p class="restyle-privacy">
+              Photos are used only to generate this preview. Stylcetics does not store the image on this website. The photo is sent to Google’s Gemini image service to create the restyle, then discarded by this site.
+            </p>
+            <p class="restyle-limit">Each visitor can generate up to 3 previews per day.</p>
+          </div>
+
+          <div class="restyle-card reveal">
+            <form id="restyleForm" novalidate>
+              <div class="restyle-dropzone" id="restyleDropzone">
+                <p id="restyleDropCopy">Drop a room photo here, or choose one from your camera roll. On a phone, you can take a new photo.</p>
+                <div class="restyle-upload-actions">
+                  <label class="btn btn--forest restyle-file-btn">
+                    Upload a photo
+                    <input id="restyleFile" name="photo" type="file" accept="image/*">
+                  </label>
+                  <label class="btn btn--ghost-dark restyle-file-btn">
+                    Take a photo
+                    <input id="restyleCamera" name="camera" type="file" accept="image/*" capture="environment">
+                  </label>
+                </div>
+                <div class="restyle-preview" id="restylePreviewWrap" hidden>
+                  <img id="restylePreview" alt="Selected room photo" width="280" height="180">
+                </div>
+              </div>
+
+              <fieldset class="restyle-choice">
+                <legend>Room type</legend>
+                <div class="restyle-pills">
+                  <label class="restyle-pill"><input type="radio" name="restyleRoom" value="living" checked><span>Living</span></label>
+                  <label class="restyle-pill"><input type="radio" name="restyleRoom" value="bedroom"><span>Bedroom</span></label>
+                  <label class="restyle-pill"><input type="radio" name="restyleRoom" value="office"><span>Office / guest</span></label>
+                  <label class="restyle-pill"><input type="radio" name="restyleRoom" value="kitchen"><span>Kitchen / dining</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="restyle-choice">
+                <legend>Style direction</legend>
+                <div class="restyle-styles">
+                  <label class="restyle-style">
+                    <input type="radio" name="restyleStyle" value="signature" checked>
+                    <span><strong>Signature Stylcetics</strong><em>Bold accent walls, panel moulding, wood slats, warm brass, layered textiles.</em></span>
+                  </label>
+                  <label class="restyle-style">
+                    <input type="radio" name="restyleStyle" value="soft-modern">
+                    <span><strong>Soft Modern Neutral</strong><em>Ivory, oat, and stone with quiet millwork and tailored calm.</em></span>
+                  </label>
+                  <label class="restyle-style">
+                    <input type="radio" name="restyleStyle" value="moody">
+                    <span><strong>Moody &amp; Dramatic</strong><em>Deep teal, navy, or charcoal with richer contrast and evening light.</em></span>
+                  </label>
+                  <label class="restyle-style">
+                    <input type="radio" name="restyleStyle" value="eclectic">
+                    <span><strong>Colorful Eclectic</strong><em>Confident color, pattern, mixed woods, and collected objects.</em></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field restyle-note">
+                <label for="restyleNote">Optional note</label>
+                <textarea id="restyleNote" name="note" maxlength="400" placeholder="Keep the sofa, prefer warmer brass, no dark walls…"></textarea>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="restyleBot">Company</label>
+                <input id="restyleBot" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="restyle-actions">
+                <button type="submit" class="btn btn--brass btn--full" id="restyleSubmit">See your room, Stylcetics-styled</button>
+              </div>
+              <p class="restyle-status" id="restyleStatus" role="status" aria-live="polite"></p>
+              <div class="form-error" id="restyleError" role="alert"></div>
+            </form>
+
+            <div class="restyle-loading" id="restyleLoading" hidden>
+              <div class="restyle-shimmer" aria-hidden="true"></div>
+              <p id="restyleLoadingCopy">Reading the architecture of your room…</p>
+            </div>
+
+            <div class="restyle-result" id="restyleResult" hidden>
+              <div class="ba-slider ba-slider--restyle" id="restyleSlider" tabindex="0" role="slider" aria-label="Before and after restyle comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <img class="ba-image ba-after" id="restyleAfterImg" alt="Restyled room preview" width="1280" height="960">
+                <div class="ba-before-wrap" id="restyleBeforeWrap">
+                  <img class="ba-image ba-before" id="restyleBeforeImg" alt="Original room photo" width="1280" height="960">
+                </div>
+                <div class="ba-handle" id="restyleHandle" aria-hidden="true">
+                  <span class="ba-knob">‹ ›</span>
+                </div>
+                <span class="ba-label ba-label--before">Before</span>
+                <span class="ba-label ba-label--after">After</span>
+              </div>
+
+              <div class="restyle-package" id="restylePackage"></div>
+
+              <div class="restyle-unlock" id="restyleUnlock">
+                <div class="eyebrow">Full preview</div>
+                <h3>Download the unwatermarked image</h3>
+                <p>Enter your name and email to receive the full-resolution preview and a short key pieces and palette list. The download unlocks only after the studio form is sent successfully.</p>
+                <form id="restyleUnlockForm" novalidate>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="restyleName">Name</label>
+                      <input id="restyleName" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                      <label for="restyleEmail">Email</label>
+                      <input id="restyleEmail" name="email" type="email" autocomplete="email" required>
+                    </div>
+                  </div>
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="restyleUnlockBot">Company</label>
+                    <input id="restyleUnlockBot" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+                  </div>
+                  <button type="submit" class="btn btn--forest btn--full" id="restyleUnlockSubmit">Unlock full preview</button>
+                  <div class="form-success" id="restyleUnlockSuccess" role="status" aria-live="polite"></div>
+                  <div class="form-error" id="restyleUnlockError" role="alert"></div>
+                </form>
+                <div class="restyle-guide" id="restyleGuide" hidden></div>
+                <div class="restyle-download-row">
+                  <button type="button" class="btn btn--brass" id="restyleDownload" hidden>Download full preview</button>
+                  <button type="button" class="btn btn--ghost-dark" id="restyleReset">Restyle another photo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -483,6 +641,7 @@
           <h2>Navigate</h2>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
+            <li><a href="#restyle">Restyle</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#studio">Studio</a></li>
@@ -552,5 +711,6 @@
   <script src="js/config.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/restyle.js" defer></script>
 </body>
 </html>
