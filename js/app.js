@@ -276,20 +276,8 @@
       });
     }
 
-    loadSingle(0).then(() => {
-      const loadRest = () => {
-        Promise.all(KEYFRAME_INDICES.slice(1).map(loadSingle)).then(() => {
-          if (cinemaLoader) cinemaLoader.classList.add("is-ready");
-        });
-      };
-      const arm = () => {
-        window.removeEventListener("scroll", arm);
-        window.removeEventListener("pointerdown", arm);
-        loadRest();
-        startCinemaLoop();
-      };
-      window.addEventListener("scroll", arm, { passive: true });
-      window.addEventListener("pointerdown", arm, { passive: true });
+    loadSingle(0).then(async () => {
+      await Promise.all(KEYFRAME_INDICES.slice(1).map(loadSingle));
       if (cinemaLoader) cinemaLoader.classList.add("is-ready");
     });
   }
@@ -493,27 +481,10 @@
     }
 
     updateCinemaOverlays(smoothProgress);
-    if (cinemaVisible || isAutoGliding) {
-      rafId = requestAnimationFrame(animationTick);
-    } else {
-      rafId = 0;
-    }
+    requestAnimationFrame(animationTick);
   }
 
-  let rafId = 0;
-  let cinemaVisible = true;
-  function startCinemaLoop() {
-    if (!rafId) rafId = requestAnimationFrame(animationTick);
-  }
-
-  window.addEventListener("scroll", () => {
-    updateScrollTargets();
-    if (cinemaTrack) {
-      const rect = cinemaTrack.getBoundingClientRect();
-      cinemaVisible = rect.bottom > 0 && rect.top < window.innerHeight;
-      if (cinemaVisible || isAutoGliding) startCinemaLoop();
-    }
-  }, { passive: true });
+  window.addEventListener("scroll", updateScrollTargets, { passive: true });
   window.addEventListener("resize", () => {
     sizeCanvas();
     lastDrawnIdx = -1;
@@ -777,9 +748,11 @@
   initReveals();
   sizeCanvas();
   updateScrollTargets();
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(() => preloadFrames(), { timeout: 1800 });
+  if (prefersReducedMotion) {
+    if (cinemaLoader) cinemaLoader.classList.add("is-ready");
+    if (cinemaPoster) cinemaPoster.classList.remove("is-hidden");
   } else {
-    window.addEventListener("load", preloadFrames, { once: true });
+    preloadFrames();
+    requestAnimationFrame(animationTick);
   }
 })();
