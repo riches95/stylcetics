@@ -1,0 +1,5 @@
+assets/raw/
+assets/video/
+.DS_Store
+*.log
+.vercel/
