@@ -1232,12 +1232,13 @@ a {
    ============================================================================ */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.4rem, 2.5vw, 2.2rem);
 }
 
 .portfolio-card {
-  grid-column: span 4;
+  grid-column: auto;
+  min-width: 0;
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1252,7 +1253,7 @@ a {
 }
 
 .portfolio-card.is-wide {
-  grid-column: span 8;
+  grid-column: span 2;
 }
 
 .portfolio-card:hover {
@@ -2250,9 +2251,14 @@ a {
   .palette-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .portfolio-card,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portfolio-card {
+    grid-column: auto;
+  }
   .portfolio-card.is-wide {
-    grid-column: span 6;
+    grid-column: 1 / -1;
   }
   .consult-grid,
   .shop-grid {
@@ -2264,6 +2270,25 @@ a {
 }
 
 @media (max-width: 900px) {
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.4rem;
+    margin-inline: -4vw;
+    padding-inline: 4vw;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex: 0 0 auto;
+  }
+
   .nav-links,
   .nav-cta-desktop {
     display: none;
@@ -2294,6 +2319,18 @@ a {
     right: 4vw;
     max-width: none;
     bottom: 5.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-card,
+  .portfolio-card.is-wide {
+    grid-column: auto;
+    width: 100%;
   }
 }
 
@@ -2519,11 +2556,15 @@ a {
   }
 
   .portfolio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .portfolio-card,
-  .portfolio-card.is-wide,
+  .portfolio-card.is-wide {
+    grid-column: auto;
+    width: 100%;
+  }
+
   .consult-grid,
   .shop-grid,
   .form-row,
@@ -2531,7 +2572,6 @@ a {
   .process-row,
   .footer-grid {
     grid-template-columns: 1fr;
-    grid-column: 1 / -1;
   }
 
   .portfolio-media,
