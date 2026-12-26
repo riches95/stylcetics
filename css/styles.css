@@ -2655,6 +2655,22 @@ a {
   html { scroll-behavior: auto; }
   .ribbon-track, .scroll-line::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .cinema-track { height: auto; }
+  .cinema-sticky {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+  }
+  .cinema-canvas,
+  .cinema-loader,
+  .chapter-card,
+  .cinema-rail,
+  .cinema-hud {
+    display: none;
+  }
+  .cinema-poster {
+    opacity: 1;
+  }
 }
 
 /* ============================================================================
