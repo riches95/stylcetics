@@ -405,7 +405,7 @@
   const header = $("#siteHeader");
   const scrollProgress = $("#scrollProgress");
   const navLinks = $$(".nav-links .nav-link");
-  const sections = ["home", "services", "portfolio", "studio", "contact"].map((id) => $("#" + id));
+  const sections = ["home", "restyle", "services", "portfolio", "studio", "contact"].map((id) => $("#" + id));
   const stickyBook = $(".sticky-book");
 
   function updateScrollTargets() {
@@ -439,7 +439,10 @@
       const pastHero = cinemaTrack ? sy > cinemaTrack.offsetHeight - window.innerHeight * 0.35 : sy > 400;
       const contact = $("#contact");
       const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
-      stickyBook.classList.toggle("is-visible", pastHero && !nearContact);
+      const restyle = $("#restyle");
+      const restyleRect = restyle ? restyle.getBoundingClientRect() : null;
+      const nearRestyle = restyleRect ? restyleRect.top < window.innerHeight * 0.9 && restyleRect.bottom > 96 : false;
+      stickyBook.classList.toggle("is-visible", pastHero && !nearContact && !nearRestyle);
     }
   }
 
