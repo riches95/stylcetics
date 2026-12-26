@@ -1,284 +1,345 @@
 // ============================================================
-// Stylcetics — Curated Content & Catalog Data
-// Brand copy sourced directly from Stylcetics Website Copy brief
+// Stylcetics — content sourced from stylcetics.com and owner photos
 // ============================================================
+
+function workPhoto(name) {
+  const base = `assets/images/work/${name}`;
+  return {
+    image: `${base}-1280.jpg`,
+    webp: `${base}-1280.webp`,
+    srcsetWebp: `${base}-640.webp 640w, ${base}-1280.webp 1280w, ${base}-1920.webp 1920w`
+  };
+}
 
 window.STYLCETICS_DATA = {
   taglines: [
+    "Elevated spaces, thoughtfully styled.",
     "Designing spaces with intention, texture, and soul.",
-    "Curated interiors that reflect personal style.",
     "Where thoughtful design meets everyday living."
   ],
 
   chapters: [
-    {
-      id: "hero",
-      label: "00",
-      title: "Arrival",
-      range: [0.0, 0.22]
-    },
+    { id: "hero", label: "00", title: "Arrival", range: [0.0, 0.22] },
     {
       id: "dining",
       label: "01",
       title: "Kitchen & Dining",
-      eyebrow: "Chapter 01 — Kitchen & Dining",
-      heading: "Grounded Warmth & Architectural Texture",
-      copy: "Hand-troweled umber limewash, vertical charcoal slats, and solid oak gather golden-hour light into an inviting dining sanctuary.",
       range: [0.22, 0.44]
     },
     {
       id: "details",
       label: "02",
       title: "Styling Details",
-      eyebrow: "Chapter 02 — Styling Details",
-      heading: "Sculptural Form & Quiet Rhythm",
-      copy: "An organic wavy lacquer mirror reflects sunset shadows across a curated gallery grid and bolstered olive upholstery.",
       range: [0.44, 0.68]
     },
     {
       id: "living",
       label: "03",
       title: "Living Spaces",
-      eyebrow: "Chapter 03 — Living Spaces",
-      heading: "Elevated Yet Effortlessly Livable",
-      copy: "Fluted white oak, arched walnut cabinetry, sage barrel silhouettes, and woven bamboo shades choreographed for everyday calm.",
       range: [0.68, 0.90]
     },
     {
       id: "outro",
       label: "04",
       title: "Curated Harmony",
-      eyebrow: "Chapter 04 — The Studio Promise",
-      heading: "Every Room Tells Your Story",
-      copy: "Explore the spaces, textures, and curated pieces that define the Stylcetics signature.",
       range: [0.90, 1.01]
     }
   ],
 
   palette: [
-    { name: "Umber Limewash", hex: "#5A3A2B", note: "Hand-troweled warmth" },
-    { name: "Botanical Forest", hex: "#1F4030", note: "Brand signature depth" },
-    { name: "Fluted White Oak", hex: "#B98B63", note: "Organic architectural grain" },
-    { name: "Soft Sage Linen", hex: "#8B9686", note: "Calm tactile upholstery" },
-    { name: "Brushed Brass", hex: "#C6A468", note: "Warm metallic accent" },
-    { name: "Warm Alabaster", hex: "#F6F2EC", note: "Airy sunlit canvas" }
+    { name: "Deep Teal", hex: "#1B4D4F", note: "Geometric accent walls" },
+    { name: "Mustard Lacquer", hex: "#C4A035", note: "Kitchen cabinetry" },
+    { name: "Navy Tray", hex: "#1E2F4A", note: "Primary bedroom ceiling" },
+    { name: "Blush Panel", hex: "#C9A394", note: "Greek-key millwork" },
+    { name: "Charcoal Panel", hex: "#2C2C2C", note: "Bedroom feature wall" },
+    { name: "Antique Brass", hex: "#C6A468", note: "Warm metallic accent" }
+  ],
+
+  featured: [
+    {
+      id: "teal-living",
+      title: "Teal geometric living room",
+      category: "Living Spaces",
+      ...workPhoto("teal-living"),
+      alt: "Open-plan living room with a teal geometric accent wall, gray sectional, and view into the kitchen"
+    },
+    {
+      id: "navy-bedroom",
+      title: "Navy tray-ceiling primary bedroom",
+      category: "Bedroom Retreats",
+      ...workPhoto("navy-bedroom"),
+      alt: "Primary bedroom with a navy tray ceiling, wood-slat headboard feature, and sage bedding"
+    },
+    {
+      id: "mustard-kitchen",
+      title: "Mustard kitchen with granite island",
+      category: "Kitchen & Dining",
+      ...workPhoto("mustard-kitchen"),
+      alt: "Kitchen with mustard cabinets, granite island, stainless appliances, and a view into the living room"
+    },
+    {
+      id: "charcoal-bedroom",
+      title: "Charcoal paneled bedroom",
+      category: "Bedroom Retreats",
+      ...workPhoto("charcoal-bedroom"),
+      alt: "Bedroom with a charcoal paneled accent wall, brass sconces, and white bedding"
+    },
+    {
+      id: "blush-office",
+      title: "Blush Greek-key guest room",
+      category: "Living Spaces",
+      ...workPhoto("blush-office"),
+      alt: "Home office and guest room with a blush Greek-key paneled wall and wood-slat window frame"
+    }
   ],
 
   portfolio: [
     {
-      id: "living-golden-hour",
+      id: "teal-living",
+      title: "Teal Geometric Living Room",
+      category: "Living Spaces",
+      ...workPhoto("teal-living"),
+      aspect: "wide",
+      year: "Owner photograph",
+      location: "Open-plan living",
+      alt: "Open-plan living room with a teal geometric accent wall, gray sectional sofa, gallery art, and kitchen beyond",
+      summary: "A teal geometric accent wall anchors the media zone while the open plan keeps the kitchen and living room in one conversation.",
+      intent: "Color, art, and a clear furniture grouping give the room a finished point of view without closing off everyday circulation.",
+      materials: ["Teal geometric millwork", "Gray sectional", "Gallery wall", "Warm wood flooring", "Open kitchen sightline"]
+    },
+    {
+      id: "navy-bedroom",
+      title: "Navy Tray-Ceiling Primary Bedroom",
+      category: "Bedroom Retreats",
+      ...workPhoto("navy-bedroom"),
+      aspect: "tall",
+      year: "Owner photograph",
+      location: "Primary suite",
+      alt: "Primary bedroom with a navy tray ceiling, vertical wood slats behind the bed, and sage green bedding",
+      summary: "A navy tray ceiling and vertical wood slats frame the bed, with sage bedding and brass lighting keeping the room restful.",
+      intent: "Architectural color on the ceiling and headboard wall gives the suite a hotel-like envelope while the furnishings stay livable.",
+      materials: ["Navy tray ceiling", "Wood slat feature", "Tufted bed", "Sage bedding", "Brass drum pendant"]
+    },
+    {
+      id: "charcoal-bedroom",
+      title: "Charcoal Paneled Bedroom",
+      category: "Bedroom Retreats",
+      ...workPhoto("charcoal-bedroom"),
+      aspect: "tall",
+      year: "Owner photograph",
+      location: "Bedroom",
+      alt: "Bedroom with a charcoal paneled wall, brass sconces, framed art, and a rust throw across white bedding",
+      summary: "Charcoal paneling, brass sconces, and a rust throw turn a compact bedroom into a composed retreat.",
+      intent: "A single dark wall carries the architecture; lighter bedding and warm metal keep the room from feeling heavy.",
+      materials: ["Charcoal paneling", "Brass sconces", "White bedding", "Rust throw", "Wood nightstands"]
+    },
+    {
+      id: "blush-office",
+      title: "Blush Greek-Key Guest Room",
+      category: "Living Spaces",
+      ...workPhoto("blush-office"),
+      aspect: "tall",
+      year: "Owner photograph",
+      location: "Guest room and office",
+      alt: "Guest room and home office with a blush Greek-key paneled wall, blue daybed, and wood-slat window surround",
+      summary: "Blush Greek-key paneling, a wood-slat window frame, and a daybed let one room work as both office and guest space.",
+      intent: "Patterned millwork and a dual-purpose layout make a small room feel considered from the desk to the daybed.",
+      materials: ["Blush Greek-key paneling", "Wood slat window frame", "Blue daybed", "Sage accent wall", "Brass floor lamp"]
+    },
+    {
+      id: "mustard-kitchen",
+      title: "Mustard Kitchen & Granite Island",
+      category: "Kitchen & Dining",
+      ...workPhoto("mustard-kitchen"),
+      aspect: "wide",
+      year: "Owner photograph",
+      location: "Kitchen",
+      alt: "Kitchen with mustard yellow cabinets, granite counters, a farmhouse sink island, and a view into the living room",
+      summary: "Mustard cabinetry and a granite island give the kitchen a confident color story that still opens to the living room.",
+      intent: "Saturated cabinets, practical storage, and a clear work aisle keep the kitchen useful for daily cooking and gathering.",
+      materials: ["Mustard cabinets", "Granite island", "Stainless appliances", "Farmhouse sink", "Patterned runner"]
+    },
+    {
+      id: "golden-living",
       title: "Golden-Hour Living Sanctuary",
       category: "Living Spaces",
-      image: "assets/images/IMG_0979.jpg",
+      ...workPhoto("golden-living"),
       aspect: "tall",
-      year: "Signature Project",
-      location: "Residential Living Room",
-      summary: "Organic mural wallpaper flanked by matte charcoal slats frames an arched walnut media console and sage channel-tufted seating.",
-      intent: "Designed to balance sculptural drama with lived-in serenity, the layout pairs soft curved upholstery against strong vertical millwork. Woven bamboo shades soften late-afternoon light while cream drapery elevates the roofline.",
-      materials: ["Arched Walnut Credenza", "Charcoal Acoustic Slats", "Sage Channel Velvet", "Woven Bamboo Shades", "Brushed Brass Sconces"]
+      year: "Studio portfolio",
+      location: "Residential living room",
+      alt: "Open living area with a wood media console, wall-mounted television, sage seating, and woven window shades",
+      summary: "Layered seating, a wood media console, and woven shades make the living room feel elevated and livable.",
+      intent: "Furniture placement follows the light and the architecture so the room can hold both quiet evenings and everyday use.",
+      materials: ["Wood media console", "Sage seating", "Woven shades", "Layered textiles"]
     },
     {
-      id: "dining-limewash",
-      title: "Umber Limewash Dining Room",
-      category: "Kitchen & Dining",
-      image: "assets/images/IMG_1054.jpg",
-      aspect: "tall",
-      year: "Signature Project",
-      location: "Open-Concept Dining",
-      summary: "A rich terracotta-umber limewash wall anchors a solid timber dining table, sculptural cream armchairs, and minimalist vertical wine display.",
-      intent: "By treating the dining wall as a warm tonal canvas, the open-concept floor plan gains immediate intimacy without enclosing the room. Olive counter stools quietly link the kitchen back to the living palette.",
-      materials: ["Umber Limewash Plaster", "Solid Oak Dining Table", "Bouclé Barrel Chairs", "Matte Black Wine Rack", "Abstract Textured Canvas"]
-    },
-    {
-      id: "fluted-oak-centerpiece",
-      title: "Fluted Oak & Light Study",
-      category: "Styling Details",
-      image: "assets/images/IMG_1014.jpg",
-      aspect: "tall",
-      year: "Detail Edit",
-      location: "Living Room Vignette",
-      summary: "Hand-slatted cylindrical oak meets low-pile woven wool, amber candlelight, and preserved moss for grounded tactile contrast.",
-      intent: "Low-angle golden sunlight reveals the quiet luxury of surface texture—each vertical flute catching warm stripes across the rug while minimal tabletop styling leaves room for daily living.",
-      materials: ["Fluted White Oak Table", "Preserved Moss Bowl", "Textured Neutral Wool Rug", "Amber Glass Vessel", "Linen Reed Diffuser"]
-    },
-    {
-      id: "mirror-gallery-corner",
-      title: "Wavy Mirror & Gallery Passage",
-      category: "Styling Details",
-      image: "assets/images/IMG_1018.jpg",
-      aspect: "tall",
-      year: "Detail Edit",
-      location: "Hallway & Sofa Perch",
-      summary: "A dramatic wavy lacquer mirror doubles natural daylight opposite a nine-piece monochrome gallery grid and walnut slat wainscot.",
-      intent: "Transitional hallways deserve the same intention as main rooms. Repeating organic curves, ribbed olive leather bolsters, and sculptural greenery transform a pass-through into a curated gallery moment.",
-      materials: ["Black Lacquer Wavy Mirror", "Bolstered Olive Sofa", "Walnut Slat Wainscoting", "Ceramic Bud Vase", "Brass Gallery Sconces"]
-    },
-    {
-      id: "living-panorama",
-      title: "Open-Plan Flow & Perspective",
+      id: "rust-living",
+      title: "Layered Living Room",
       category: "Living Spaces",
-      image: "assets/images/still-living.jpg",
-      aspect: "wide",
-      year: "Walkthrough Still",
-      location: "Main Residence",
-      summary: "Sightlines glide effortlessly from the sunlit living lounge toward the breakfast nook, unified by warm woods and soft alabaster walls.",
-      intent: "Furniture placement was choreographed to honor natural circulation paths and maximize golden-hour views across all three connected living zones.",
-      materials: ["Performance Cream Sectional", "Brushed Brass Ceiling Fan", "Wide-Plank Warm Oak", "Layered Woven Textiles"]
+      ...workPhoto("rust-living"),
+      aspect: "tall",
+      year: "Studio portfolio",
+      location: "Residential living room",
+      alt: "Styled living room with layered soft furnishings and warm natural light",
+      summary: "Soft furnishings, warm light, and collected objects give the living room a personal, finished feel.",
+      intent: "Texture and color are layered so the room reads as styled without losing comfort.",
+      materials: ["Layered textiles", "Warm natural light", "Collected accessories"]
     },
     {
-      id: "bedroom-concept-study",
-      title: "Terracotta Quiet Retreat",
+      id: "floral-bedroom",
+      title: "Morning-Light Bedroom",
       category: "Bedroom Retreats",
-      image: "assets/images/bedroom-retreat.jpg",
+      ...workPhoto("floral-bedroom"),
       aspect: "tall",
-      year: "Concept Study",
-      location: "Primary Suite Direction",
-      summary: "Carrying the studio's signature terracotta limewash and charcoal slats into a restorative primary bedroom layered in linen and olive velvet.",
-      intent: "A calm sanctuary study showing how warm architectural millwork, soft indirect brass lighting, and tactile natural fibers transition seamlessly from entertaining spaces to rest.",
-      materials: ["Terracotta Limewash", "Charcoal Slat Flanking", "Washed Belgian Linen", "Olive Velvet Lumbar", "Fluted Oak Nightstand"]
+      year: "Studio portfolio",
+      location: "Bedroom",
+      alt: "Serene bedroom with layered linen bedding and soft ambient light",
+      summary: "Layered linen and soft light keep the bedroom calm, personal, and ready for rest.",
+      intent: "The bedroom is treated as a sanctuary: quiet materials, considered proportion, and warmth.",
+      materials: ["Layered linen", "Soft ambient light", "Quiet palette"]
+    },
+    {
+      id: "dark-kitchen",
+      title: "Kitchen as Gathering Room",
+      category: "Kitchen & Dining",
+      ...workPhoto("dark-kitchen"),
+      aspect: "tall",
+      year: "Studio portfolio",
+      location: "Kitchen",
+      alt: "Kitchen and dining space with warm tones, considered surfaces, and curated objects",
+      summary: "Warm surfaces and curated objects make the kitchen feel as intentional as the rooms around it.",
+      intent: "Daily routines stay practical while the finishes and styling keep the heart of the home beautiful.",
+      materials: ["Warm surfaces", "Curated objects", "Everyday function"]
+    },
+    {
+      id: "patio-dining",
+      title: "Dining Set for Gathering",
+      category: "Kitchen & Dining",
+      ...workPhoto("patio-dining"),
+      aspect: "tall",
+      year: "Studio portfolio",
+      location: "Dining",
+      alt: "Styled dining area with a set table and warm ambient light",
+      summary: "A considered table setting and warm light set the tone before the meal.",
+      intent: "Dining is styled as a daily ritual, with function and atmosphere given equal weight.",
+      materials: ["Set table", "Warm ambient light", "Gathering layout"]
+    },
+    {
+      id: "wavy-mirror",
+      title: "Sculptural Mirror Detail",
+      category: "Styling Details",
+      ...workPhoto("wavy-mirror"),
+      aspect: "tall",
+      year: "Studio portfolio",
+      location: "Styling vignette",
+      alt: "Interior styling detail with a sculptural mirror and layered accessories",
+      summary: "A sculptural mirror and small accessories show how details finish a room.",
+      intent: "Layering texture, color, and intentional objects is what makes a styled space feel complete.",
+      materials: ["Sculptural mirror", "Layered accessories", "Intentional styling"]
+    },
+    {
+      id: "coffee-table",
+      title: "Coffee Table Study",
+      category: "Styling Details",
+      ...workPhoto("coffee-table"),
+      aspect: "tall",
+      year: "Studio portfolio",
+      location: "Living room vignette",
+      alt: "Close view of a styled coffee table with books, objects, and natural texture",
+      summary: "Books, objects, and natural texture keep the coffee table useful and composed.",
+      intent: "Small surfaces carry the same intention as the larger architecture of the room.",
+      materials: ["Styled books", "Natural texture", "Tabletop objects"]
     }
   ],
 
   consultations: [
     {
       id: "virtual-consult",
-      badge: "01 · Clarity & Direction",
+      badge: "Virtual · 60 minutes",
       name: "Virtual Design Consultation",
-      price: 295,
-      priceNote: "per 75-min session",
-      duration: "75 Minutes · Video",
-      description: "Focused one-on-one guidance to unlock layout flow, palette harmony, furniture scale, and styling direction from anywhere.",
+      priceLabel: "$125",
+      priceNote: "60-minute session",
+      duration: "Video consultation",
+      description: "A focused session for clarity on layout, styling, and next steps from anywhere.",
       deliverables: [
-        "Pre-session questionnaire & photo review",
-        "75-minute live walkthrough via video",
-        "Tailored color & texture recommendations",
-        "Post-call summary notes & action checklist"
+        "Design Clarity",
+        "Layout Feedback",
+        "Styling Advice",
+        "Budget Recommendations"
       ],
       featured: false
     },
     {
       id: "styling-refresh",
-      badge: "02 · Most Requested",
+      badge: "Per room",
       name: "Styling & Refresh Session",
-      price: 680,
-      priceNote: "starting rate per space",
-      duration: "Half-Day · In-Studio or Virtual",
-      description: "Elevate an existing room through intentional layering—rearranging focal pieces, styling shelves and tables, and refining finishing accents.",
+      priceLabel: "$350–$500",
+      priceNote: "per room",
+      duration: "Refresh an existing space",
+      description: "A room-by-room refresh that keeps what already works and gives the space a new point of view.",
       deliverables: [
-        "Existing piece curation & spatial restyling",
-        "Curated accent & textile sourcing list (up to 15 items)",
-        "Art placement, lighting & proportion guidance",
-        "Two weeks of follow-up styling support"
+        "Refreshing Existing Space",
+        "New Look Mood Board",
+        "Curated Shopping List"
       ],
       featured: true
     },
     {
       id: "full-room-guidance",
-      badge: "03 · Complete Transformation",
+      badge: "Per room",
       name: "Full Room Design Guidance",
-      price: 1650,
-      priceNote: "flat studio fee per room",
-      duration: "4–6 Weeks · End-to-End",
-      description: "A cohesive concept-to-install roadmap blending custom moodboards, floor planning, material palettes, and shoppable curation.",
+      priceLabel: "$750–$1,200",
+      priceNote: "per room",
+      duration: "Concept through styling plan",
+      description: "A complete room direction covering concept, layout, furniture, and a full styling plan.",
       deliverables: [
-        "Bespoke concept moodboard & material palette",
-        "To-scale furniture layout & lighting plan",
-        "Full shoppable specification list with links",
-        "One revision round & final styling review call"
+        "Concept Development",
+        "Layout Guidance",
+        "Furniture Selections",
+        "Complete Styling Plan"
       ],
       featured: false
+    }
+  ],
+
+  addons: [
+    {
+      kicker: "In-Person",
+      name: "Dallas Consultation",
+      price: "$150 Add-on"
+    },
+    {
+      kicker: "Savings",
+      name: "Additional Room",
+      price: "10–15% Discount"
+    },
+    {
+      kicker: "Expert Help",
+      name: "Shopping Assistance",
+      price: "Starting at $100"
     }
   ],
 
   process: [
     {
       step: "01",
-      title: "Share Your Vision",
-      text: "Submit your room photos, goals, and lifestyle notes through our simple consultation request."
+      title: "Book a consultation",
+      text: "Reserve a time on Calendly and share the room, goals, and timing that matter most."
     },
     {
       step: "02",
-      title: "Discovery & Audit",
-      text: "We review natural light, architectural proportions, existing pieces, and how you truly live in the space."
+      title: "Walk the space together",
+      text: "The session covers layout, palette, and how you actually live in the room."
     },
     {
       step: "03",
-      title: "Curated Direction",
-      text: "Receive a refined palette, layout guidance, and tactile material selections tailored specifically to you."
+      title: "Receive clear direction",
+      text: "Leave with styling advice, a shopping list, or a fuller room plan, depending on the service."
     },
     {
       step: "04",
-      title: "Layer & Reveal",
-      text: "Bring the space together with confidence—knowing every texture, scale, and accent has purpose."
-    }
-  ],
-
-  shop: [
-    {
-      id: "travertine-vessel",
-      name: "Solis Sculptural Travertine Vessel",
-      category: "Decor Accents",
-      price: 148,
-      image: "assets/images/shop-vase.jpg",
-      badge: "Studio Favorite",
-      dimensions: "11.5\" H × 7.5\" Ø",
-      material: "Honed Natural Travertine",
-      description: "An organic hourglass silhouette turned from porous cream stone. Equally striking styled solo on fluted oak or holding dried olive stems."
-    },
-    {
-      id: "obsidian-moss-bowl",
-      name: "Carved Obsidian Pedestal Bowl",
-      category: "Decor Accents",
-      price: 185,
-      image: "assets/images/shop-bowl.jpg",
-      badge: "Limited Batch",
-      dimensions: "12\" Ø × 6.5\" H",
-      material: "Hand-Carved Charred Wood",
-      description: "Tactile hand-tooled facets meet a grounding matte-charcoal finish. Styled by the studio with preserved moss spheres or seasonal fruit."
-    },
-    {
-      id: "stylcetics-lookbook",
-      name: "The Intentional Home — Styling Guide",
-      category: "Digital Resources",
-      price: 54,
-      image: "assets/images/shop-guide.jpg",
-      badge: "Instant Download",
-      dimensions: "68-Page Interactive PDF",
-      material: "Digital Editorial Edition",
-      description: "Our signature visual framework covering palette pairing, furniture proportion ratios, lighting warmth, and coffee-table layering formulas."
-    },
-    {
-      id: "palette-swatch-kit",
-      name: "Earth & Brass Material Swatch Deck",
-      category: "Styling Tools",
-      price: 92,
-      image: "assets/images/shop-guide.jpg",
-      badge: "Restocking Soon",
-      dimensions: "14 Curated Samples + Brass Gauge",
-      material: "Linen, Limewash, Stone & Brass",
-      description: "Test undertones in your own natural light before committing. Includes woven sage linen, alabaster bouclé, travertine chips, and brass finish."
-    },
-    {
-      id: "fluted-oak-styling-edit",
-      name: "Room Refresh Digital Checklist",
-      category: "Digital Resources",
-      price: 28,
-      image: "assets/images/IMG_1014.jpg",
-      badge: "Starter Tool",
-      dimensions: "24-Page Printable Workbook",
-      material: "Digital PDF + Sourcing Tracker",
-      description: "Plan your room refresh like a studio designer—complete with dimension worksheets, rug-sizing diagrams, and budget allocation tables."
-    },
-    {
-      id: "curated-accent-bundle",
-      name: "Golden-Hour Tabletop Trio",
-      category: "Decor Accents",
-      price: 240,
-      image: "assets/images/IMG_1018.jpg",
-      badge: "Curated Set",
-      dimensions: "3-Piece Styling Bundle",
-      material: "Ceramic, Amber Glass & Brass",
-      description: "A ready-to-place studio pairing inspired by our signature living spaces: matte ceramic vase, fluted amber votive, and brushed brass tray."
+      title: "Style with confidence",
+      text: "Put the plan in place knowing each choice is tied to how the room should feel and function."
     }
   ]
 };
