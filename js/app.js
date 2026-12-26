@@ -40,7 +40,7 @@
     grid.innerHTML = DATA.palette
       .map(
         (s) => `
-      <div class="swatch">
+      <div class="swatch reveal-rise">
         <div class="swatch-chip" style="background:${s.hex};" title="${s.name} (${s.hex})"></div>
         <span class="swatch-name">${s.name}</span>
         <span class="swatch-note">${s.note}</span>
@@ -55,7 +55,7 @@
     grid.innerHTML = DATA.featured
       .map(
         (item, i) => `
-      <a class="featured-card ${i === 0 ? "is-lead" : ""}" href="#portfolio" data-open-project="${item.id}">
+      <a class="featured-card reveal-mask ${i === 0 ? "is-lead" : ""}" href="#portfolio" data-open-project="${item.id}">
         ${pictureMarkup(item, i === 0 ? "(max-width: 900px) 92vw, 58vw" : "(max-width: 900px) 92vw, 28vw", i < 2)}
         <span class="featured-card-copy">
           <span class="featured-card-cat">${item.category}</span>
@@ -79,7 +79,7 @@
         (p) => `
       <article class="portfolio-card ${filter === "All" && p.aspect === "wide" ? "is-wide" : ""}"
                data-portfolio-id="${p.id}" tabindex="0" role="button">
-        <div class="portfolio-media">
+        <div class="portfolio-media reveal-mask">
           <span class="portfolio-cat-chip">${p.category}</span>
           ${pictureMarkup(p, p.aspect === "wide" ? "(max-width: 640px) 92vw, 66vw" : "(max-width: 640px) 92vw, 33vw")}
           <span class="portfolio-view-hint" aria-hidden="true">
@@ -88,7 +88,7 @@
             </svg>
           </span>
         </div>
-        <div class="portfolio-body">
+        <div class="portfolio-body reveal-rise">
           <div class="portfolio-meta">
             <span>${p.location}</span>
             <span>${p.year}</span>
@@ -110,6 +110,14 @@
         }
       });
     });
+
+    if (window.StylceticsReveal) {
+      window.StylceticsReveal.refresh(grid, { immediateIfVisible: true });
+      window.requestAnimationFrame(() => {
+        window.StylceticsReveal.refresh(grid, { immediateIfVisible: true });
+        window.StylceticsReveal.revealVisibleNow();
+      });
+    }
   }
 
   function renderConsultations() {
@@ -118,7 +126,7 @@
       grid.innerHTML = DATA.consultations
         .map(
           (c) => `
-        <article class="consult-card reveal ${c.featured ? "is-featured" : ""}">
+        <article class="consult-card reveal-rise ${c.featured ? "is-featured" : ""}">
           <div class="consult-badge">${c.badge}</div>
           <h3>${c.name}</h3>
           <div class="consult-price">
@@ -143,7 +151,7 @@
       addons.innerHTML = DATA.addons
         .map(
           (a) => `
-        <div class="addon-card">
+        <div class="addon-card reveal-rise">
           <span>${a.kicker}</span>
           <strong>${a.name}</strong>
           <em>${a.price}</em>
@@ -157,7 +165,7 @@
       proc.innerHTML = DATA.process
         .map(
           (s) => `
-        <div class="process-step">
+        <div class="process-step reveal-rise">
           <div class="step-num">${s.step}</div>
           <h3>${s.title}</h3>
           <p>${s.text}</p>
@@ -494,26 +502,6 @@
     updateScrollTargets();
   });
 
-  function initReveals() {
-    const els = $$(".reveal");
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    els.forEach((el) => obs.observe(el));
-  }
-
   function setupFilterBar(containerSel, onChange) {
     const bar = $(containerSel);
     if (!bar) return;
@@ -748,7 +736,9 @@
   renderConsultations();
   setupFilterBar("#portfolioFilters", renderPortfolio);
   initBeforeAfter();
-  initReveals();
+  if (window.StylceticsReveal) {
+    window.StylceticsReveal.refresh(document);
+  }
   sizeCanvas();
   updateScrollTargets();
   if (prefersReducedMotion) {

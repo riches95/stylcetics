@@ -2231,17 +2231,70 @@ a {
 }
 
 /* ============================================================================
-   SCROLL REVEALS (Progressive 3D Entry)
+   SCROLL REVEALS — luxury editorial monograph
+   Hidden states apply only when .js-reveal is present, so noscript and
+   reduced-motion visitors always see the full page.
    ============================================================================ */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 34px, 0);
-  transition: opacity 0.9s var(--ease-lux), transform 0.95s var(--ease-lux);
+.reveal,
+.reveal-rise,
+.reveal-mask {
+  --reveal-delay: 0ms;
 }
 
-.reveal.is-visible {
+.js-reveal .reveal,
+.js-reveal .reveal-rise {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.95s var(--ease-lux),
+    transform 1.05s var(--ease-lux);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal.is-visible,
+.js-reveal .reveal-rise.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.js-reveal .reveal-mask {
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  -webkit-clip-path: inset(100% 0 0 0);
+  transform: translateZ(0);
+  transition:
+    clip-path 1.18s var(--ease-lux),
+    -webkit-clip-path 1.18s var(--ease-lux);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal-mask img {
+  transform: scale(1.06);
+  transition: transform 1.35s var(--ease-lux);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
+}
+
+.js-reveal .reveal-mask.is-visible img {
+  transform: scale(1);
+}
+
+.js-reveal .featured-card.reveal-mask.is-visible:hover img,
+.js-reveal .portfolio-card:hover .portfolio-media.reveal-mask.is-visible img {
+  transform: scale(1.05);
+}
+
+.js-reveal .consult-card.reveal-rise.is-visible:hover,
+.js-reveal .consult-card.reveal.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.section-stage {
+  isolation: isolate;
 }
 
 /* ============================================================================
@@ -2654,7 +2707,19 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ribbon-track, .scroll-line::after { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal,
+  .reveal-rise,
+  .reveal-mask,
+  .js-reveal .reveal,
+  .js-reveal .reveal-rise,
+  .js-reveal .reveal-mask,
+  .js-reveal .reveal-mask img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    -webkit-clip-path: none;
+    transition: none;
+  }
   .cinema-track { height: auto; }
   .cinema-sticky {
     position: relative;
